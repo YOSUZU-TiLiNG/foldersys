@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{% static 'iconS/小电视.svg' %}" type="image/svg+xml" sizes="16x16">
+    <title>哔哩哔哩收藏夹
+        {% block title_add %}
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .nav_a {
+            color: #FFFFFF;
+        }
+        .nav_ul {
+            list-style: none;
+        }
+        {% block style_add %}
+        {% endblock %}
+    </style>
+    {% block head_add %}
+    {% endblock %}
+</head>
+<body>
+    <!--  -->
+    <header class="header">
+        <div class="flex-to-down"
+             style="
+                background-image: url('{% static 'images/header.avif' %}');
+                background-size: cover;
+                height: 200px;
+                padding: 14px 24px;">
+            <h1 style="color: #00AEEC">
+                {% block header %}
+                哔哩哔哩收藏夹
+                {% endblock %}
+            </h1>
+            <div class="flex-to-right flex-column-start">
+                <ul class="nav_ul flex-to-right flex-column-start" style="font-size: 16px; font-weight: 600;">
+                    <li>
+                        <a class="nav_a" href="/index/">首页</a>
+                    </li>
+                    <li style="margin-left: 30px">
+                        <a class="nav_a" href="#">关于我们</a>
+                    </li>
+                    {% block header_nav_add %}
+                    {% endblock %}
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!--  -->
+    <main class="main">
+        <div style="padding: 0 140px; border-bottom: 1px solid rgba(0, 0, 0, 0.2);">
+            {% block homepage_nav %}
+            {% endblock %}
+        </div>
+        <div style="padding: 40px 140px">
+            {% block content %}
+            默认主体
+            {% endblock %}
+        </div>
+    </main>
+
+    <!--  -->
+    <footer class="footer">
+        <!--  -->
+    </footer>
+</body>
+</html>

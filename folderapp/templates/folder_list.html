@@ -1,0 +1,33 @@
+{% extends "base_online.html" %}
+
+{% load static %}
+
+{% block title_add %} | 列表{% endblock %}
+
+{% block head_add %}
+    <link rel="stylesheet" href="{% static 'css/folder_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="flex-to-right" style="">
+    <!-- 左侧 -->
+    <div class="flex-to-down" style="width: 233px; padding: 0 14px">
+        {% include "folder_list/left.html" with folders=folders %}
+    </div>
+    <div class="flex-to-down" style="width: 85%; margin-left: 16px">
+        {% for folder in folders %}
+            {% if folder.folder_id == folder_id %}
+                <div class="flex-to-right flex-column-end"
+                     style="height: 137px; border-bottom: 1px solid rgba(0, 0, 0, 0.3); padding-bottom: 24px;">
+                    <!-- 右侧上方 -->
+                    {% include "folder_list/right_up.html" with folder=folder videos=videos %}
+                </div>
+                <div class="flex-to-down" style="padding-top: 24px">
+                    <!-- 右侧下方 -->
+                    {% include "folder_list/right_down.html" with folder=folder videos=videos %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block style_add %}
+.nav_a_homepage {
+    color: #79D479;
+}
+{% endblock %}
+
+{% block header_nav_add %}
+<li style="margin-left: 30px">
+    <a class="nav_a" href="/logout">退出登录</a>
+</li>
+{% endblock %}
+
+{% block homepage_nav %}
+<div class="flex-to-right flex-column-center" style="height: 64px;">
+    <ul class="nav_ul flex-to-right flex-column-center" style="font-size: 16px; font-weight: 600">
+        <li>
+            <a class="nav_a_homepage flex-column-center" href="/homepage">
+                {% include "icon_tags/主页小房子.html" %}
+                个人主页
+            </a>
+        </li>
+        <li style="margin-left: 30px">
+            <a class="nav_a_homepage flex-column-center" href="/folder">
+                {% include "icon_tags/收藏.html" %}
+                收藏夹列表
+            </a>
+        </li>
+    </ul>
+</div>
+{% endblock %}

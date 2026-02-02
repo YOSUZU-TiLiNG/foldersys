@@ -1,0 +1,49 @@
+{% load static %}
+
+<div style="height: 100%; margin-left: 4px">
+    <div class="flex-column-center">
+        {% with videos|dictsortreversed:"id" as sorted_videos  %}
+            {% if sorted_videos %}
+                {% with sorted_videos.0 as cover_video %}
+                {% if cover_video.cover_url %}
+                <img src="{{  cover_video.cover_url }}"
+                     style="width: 178px; height: 100px; border-radius: 16px; object-fit: cover;">
+                {% else %}
+                {% include "icon_tags/简单占位封面.html" with width="178px%" height="100px" border_radius="16px" %}
+                {% endif %}
+                {% endwith %}
+            {% else %}
+                <img src="{% static 'images/cover_without_content.avif' %}"
+                     style="
+                        background-color: #F5F5F5;
+                        width: 178px; height: 100px; border-radius: 16px; object-fit: cover;">
+            {% endif %}
+        {% endwith %}
+    </div>
+</div>
+<div class="flex-to-down flex-column-start" style="margin-left: 4px">
+    <div>{{ folder.name }}</div>
+    <div>
+        <span style="font-size: 14px; color: #9499A0">
+            {% if folder.is_open == True %}公开{% else %}私密{% endif %}
+            视频数: {{ folder.video_num }}
+        </span>
+    </div>
+    <div style="font-size: 12px">
+        {% if folder_id != 0 %}
+        简介: {{ folder.description }}
+        {% endif %}
+    </div>
+</div>
+<div class="flex-to-down" style="font-size: 12px; flex: 0">
+    {% if folder_id != 0 %}
+    <div class="flex-row-end" style="margin-left: auto">
+        {% url 'edit_folder' folder.folder_id as edit_folder_href %}
+        {% include "tags/a_block.html" with href=edit_folder_href content='修改收藏夹' %}
+    </div>
+    <div class="flex-row-end flex-column-end" style="">
+        {% url 'delete_folder' folder.folder_id as delete_folder_href  %}
+        {% include "tags/a_block.html" with href=delete_folder_href content='删除收藏夹' %}
+    </div>
+    {% endif %}
+</div>

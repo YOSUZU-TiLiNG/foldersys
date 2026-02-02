@@ -1,0 +1,54 @@
+{% for video in videos %}
+    {% if forloop.counter0|divisibleby:5 %}
+    <div class="flex-to-right">
+    {% endif %}
+    <div class="flex-to-down flex-row-between"
+         style="
+            width: 200px;
+            height: 190px;
+            margin-left:
+            {% if forloop.counter0|divisibleby:5 %}0{% else %}calc((100% - 5 * 200px) / 4){% endif %};
+            margin-top:
+            {% if forloop.counter0 < 5 %}0{% else %}20px{% endif %}">
+        <div>
+            <a href="https://www.bilibili.com/video/{{ video.BV_id }}/" target="_blank">
+                {% if video.cover_url %}
+                <img src="{{ video.cover_url }}" style="width: 100%; height: 120px; border-radius: 16px">
+                <span style="font-size: 14px">
+                    {{ video.title|slice:":24" }}{% if video.title|length > 24 %}...{% endif %}
+                </span>
+                {% else %}
+                {% include "icon_tags/简单占位封面.html" with width="100%" height="120px" border_radius="16px" %}
+                <span style="font-size: 14px">
+                    视频已失效
+                </span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="flex-to-right flex-row-between flex-column-end" style="flex: 0">
+            <div>
+                <a class="flex-to-right flex-column-end"
+                   href="https://space.bilibili.com/{{ video.uploader_uid }}/"
+                   target="_blank"
+                   style="display: flex">
+                    {% include "icon_tags/UP主.html" with top="1px" %}
+                    <span style="margin-left: 4px; font-size: 12px; color: #9499A0">
+                        {{ video.uploader|slice:":10" }}{% if video.uploader|length > 10 %}...{% endif %}
+                    </span>
+                </a>
+            </div>
+            <div>
+                <a class="flex-column-end"
+                   href="{% url 'delete_video' folder_id=folder_id video_pk=video.pk %}"
+                   style="font-size: 14px; flex: 0">
+                     {% include "icon_tags/关闭.html" %}
+                </a>
+            </div>
+        </div>
+    </div>
+    {% if forloop.counter0|add:1|divisibleby:5 or forloop.last %}
+    </div>
+    {% endif %}
+{% empty %}
+    <div>这里还什么都没有呢～</div>
+{% endfor %}

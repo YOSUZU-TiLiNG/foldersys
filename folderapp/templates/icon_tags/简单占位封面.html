@@ -1,0 +1,14 @@
+{% load static %}
+<head>
+    <link rel="stylesheet" href="{% static 'icons/icon_tags.css' %}">
+</head>
+<img style="
+        width: {{ width|default:'auto' }};
+        height: {{ height|default:'auto' }};
+        top: {{ top|default:'0px' }};
+        left: {{ left|default:'0px' }};
+        border-radius: {{ border_radius|default:'10px' }};
+        padding: {{ padding|default:'0px' }};
+        object-fit: cover;"
+     class="icon_tags {{ class|default:'' }}"
+     src="{% static 'icons/简单占位封面.svg' %}">

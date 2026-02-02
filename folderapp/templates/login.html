@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title_add %} | 登录{% endblock %}
+
+{% block content %}
+<div>
+    {% if error_message %}
+        <div style="color: red;">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    <strong>请先登录</strong>
+    <form method="POST">
+        {% csrf_token %}
+        <span>用户名: </span><input type="text" name="username"><br>
+        <span>密码: </span><input type="password" name="password"><br>
+        <input type="submit" value="登录">
+    </form>
+
+    <span>管理员测试账号: admin</span><br>
+    <span>管理员测试密码: 123456</span>
+</div>
+{% endblock %}

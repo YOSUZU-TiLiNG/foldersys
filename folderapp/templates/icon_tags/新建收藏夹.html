@@ -1,0 +1,13 @@
+{% load static %}
+<head>
+    <link rel="stylesheet" href="{% static 'icons/icon_tags.css' %}">
+</head>
+<img style="
+        width: {{ width|default:'20px' }};
+        height: {{ height|default:'20px' }};
+        top: {{ top|default:'0px' }};
+        left: {{ left|default:'0px' }};
+        margin-left: {{ margin_left|default:'0px' }};
+        margin-right: {{ margin_right|default:'0px' }};"
+     class="icon_tags"
+     src="{% static 'icons/新建收藏夹.svg' %}">

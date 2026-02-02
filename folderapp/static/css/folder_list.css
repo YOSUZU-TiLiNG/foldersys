@@ -1,0 +1,31 @@
+.center_center, .left_center{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.div_all_folder {
+    background-color: #054121;
+}
+.div_folder, .div_folder_now {
+    border-radius: 10px;
+    background-color: #EEEEEE;
+    color: #000000;
+}
+.div_folder_now {
+    background-color: #00AEEC !important;
+    color: #FFFFFF !important;
+    font-weight: bold !important;
+}
+
+.margin_box {
+    border: 1px solid #00AEEC;
+    padding: 4px;
+    border-radius: 16px;
+}
+
+.a-button {
+    display: block;
+}
+

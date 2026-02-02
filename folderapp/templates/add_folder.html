@@ -1,0 +1,20 @@
+{% extends "base_online.html" %}
+
+{% block content %}
+<hr>
+<br>
+<div>
+    <h2>新建收藏夹</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <!--  -->
+        {{ form.as_p }}
+        <input type="submit" value="确定">
+    </form>
+    <div style="width: 43px; height: 25px">
+        <a href="{% url 'folder_list' folder_id=0 %}" style="display: block">
+            <span style="font-size: 14px; display: flex; justify-content: center; align-items: center; color: #228B22;">取消</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

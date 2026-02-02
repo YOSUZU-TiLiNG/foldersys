@@ -1,0 +1,11 @@
+{% load static %}
+<head>
+    <link rel="stylesheet" href="{% static 'icons/icon_tags.css' %}">
+</head>
+<img style="
+        width: {{ width|default:'16px' }};
+        height: {{ height|default:'16px' }};
+        top: {{ top|default:'0px' }};
+        left: {{ left|default:'0px' }};"
+     class="icon_tags"
+     src="{% static 'icons/UP主.svg' %}">

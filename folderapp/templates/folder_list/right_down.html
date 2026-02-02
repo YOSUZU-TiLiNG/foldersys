@@ -1,0 +1,18 @@
+<div class="flex-to-right flex-column-center" style="margin-top: 8px">
+    {% url 'add_video' folder.folder_id as add_video_href %}
+    {% include "tags/a_block.html" with href=add_video_href content='添加视频' %}
+    <div class="flex-row-end">
+        <div style="flex-column-center; margin-right: 8px">当前收藏夹</div>
+        <form method="GET">
+            <input type="text"
+                   name="keyword"
+                   placeholder="请输入关键词"
+                   value="{{ keyword|default:'' }}">
+            <button type="submit">搜索</button>
+        </form>
+    </div>
+</div>
+<div style="margin-top: 8px">
+    {% include "folder_list/videos.html" with folder_id=folder.folder_id videos=videos %}
+</div>
+

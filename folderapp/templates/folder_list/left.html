@@ -1,0 +1,31 @@
+<div class="flex-column-center" style="height: 48px;">
+    <strong style="font-size: 20px">我创建的收藏夹</strong>
+</div>
+<div>
+    <a class="a-button" href="/folder/add" style="height: 48px">
+        <div class="flex-column-center" style="">
+            {% include "icon_tags/新建收藏夹.html" with margin_right="8px" %}
+            新建收藏夹
+        </div>
+    </a>
+</div>
+<div style="">
+    {% for folder in folders %}
+        <div>
+            <a class="a-button" href="/folder/{{ folder.folder_id }}/" style="height: 48px">
+                <div class="flex-column-center
+                    {% if folder.folder_id == folder_id %}
+                    div_folder_now
+                    {% else %}
+                    div_folder
+                    {% endif %}">
+                    {% include "icon_tags/收藏夹.html" with top="0px" margin_right="8px" %}
+                    {{ folder.name|slice:":8" }}{% if folder.name|length > 8 %}...{% endif %}
+                    <span style="margin-left: auto; margin-right: 4px; color: #9499A0">
+                        {{ folder.video_num }}
+                    </span>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>

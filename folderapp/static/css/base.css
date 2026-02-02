@@ -1,0 +1,56 @@
+/* 清除默认样式 */
+* {
+    margin: 0;
+    padding: 0;
+}
+a {
+    text-decoration: none;
+    color: #000000;
+}
+
+/* 常见默认样式 */
+body {
+    background-color: #FFFFFF;
+    font-family: 微软雅黑, sans-serif;
+}
+
+/* Flex布局相关 */
+/* 主轴方向 */
+.flex-to-up,
+.flex-to-down,
+.flex-to-left,
+.flex-to-right {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+.flex-to-up{flex-direction: column-reverse;}
+.flex-to-down{flex-direction: column;}
+.flex-to-left{flex-direction: row-reverse;}
+.flex-to-right{flex-direction: row;}
+/* 布局 */
+/* 主轴排列row */
+/* 交叉轴排列column */
+.flex-row-start,
+.flex-row-center,
+.flex-row-end,
+.flex-row-between,
+.flex-column-start,
+.flex-column-center,
+.flex-column-end,
+.flex-column-all {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+.flex-row-start{justify-content: flex-start;}
+.flex-row-center{justify-content: center;}
+.flex-row-end{justify-content: flex-end;}
+.flex-row-between{justify-content: space-between;}
+.flex-column-start{align-items: flex-start;}
+.flex-column-center{align-items: center;}
+.flex-column-end{align-items: flex-end;}
+.flex-column-all{align-items: stretch;}
+/* flex: 0 让盒子不主动占据剩余的空间 */
